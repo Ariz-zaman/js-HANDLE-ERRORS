@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Error Handling</title>
+</head>
+<body>
+  <input id="num" placeholder="Enter number">
+  <button onclick="check()">Submit</button>
+  <div id="msg"></div>
+
+  <script>
+    function check(){
+      const msg = document.getElementById('msg');
+      try {
+        const val = document.getElementById('num').value;
+        if(val === '') throw 'Empty input';
+        if(isNaN(val)) throw 'Not a number';
+        msg.textContent = 'You entered: ' + val;
+        msg.style.color = 'green';
+      } catch(err){
+        msg.textContent = 'Error: ' + err;
+        msg.style.color = 'red';
+      }
+    }
+  </script>
+</body>
+</html>
